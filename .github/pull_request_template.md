@@ -4,6 +4,10 @@ Closes #
 
 ## How I tested it
 
+## AI help (allowed, please tick one)
+- [ ] I did not use AI tools
+- [ ] I used AI tools. Which ones, and for what:
+
 ## Checklist
 - [ ] I was assigned to the issue, and this changes only what it asks for
 - [ ] `pytest` and `ruff check src tests` pass, or I say below what I could not run
