@@ -10,18 +10,32 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="mark" href="#">SiteTailor</a><span>on this computer only</span></header>
+<header><a class="mark" href="#"><img src="/icon.svg" alt="" width="28" height="28">SiteTailor</a><span>on this computer only</span></header>
 <p id="live" class="hidden" role="status"></p>
 <main id="main" tabindex="-1">
 
 <div id="home" hidden>
-  <h1>A website for your business</h1>
-  <p class="lead">Describe the business. You get three designs to choose from, and your site is made only after you approve one.</p>
+  <div class="hero">
+    <div>
+      <h1>A website for your business</h1>
+      <p class="lead">Describe the business. You get three designs to choose from, and your site is made only after you approve one.</p>
+      <p class="row"><a class="button" href="#brief" id="own">Describe my business</a> <button type="button" id="demo">Try the demo bakery</button></p>
+      <p class="hint">The demo uses saved answers, so it needs no AI model. It takes about three minutes.</p>
+      <p id="home-error" class="error" role="alert"></p>
+    </div>
+    <svg viewBox="0 0 420 330" aria-hidden="true">
+      <path class="tape" d="M14 14h38v302H14z"/>
+      <path class="ticks" d="M52 34H34m18 20H40m12 20H40m12 20H34m18 20H40m12 20H40m12 20H34m18 20H40m12 20H40m12 20H34m18 20H40m12 20H40m12 20H34m18 20H40"/>
+      <path class="cloth" d="M84 24h296q14 0 14 14v254q0 14-14 14H84z"/>
+      <path class="stitch" d="M94 34h284q6 0 6 6v250q0 6-6 6H94z"/>
+      <path class="line" d="M112 62h58m110 0h26m14 0h26M112 120h128M112 146h92M112 176h54"/>
+      <path class="patch" d="M266 100h100v92H266zM112 220h74v56h-74zM202 220h74v56h-74zM292 220h74v56h-74z"/>
+      <path class="thread" d="M394 268c30 34-34 60-78 34-22-13-8-34 8-22 26 20-12 44-40 34"/>
+    </svg>
+  </div>
   <div id="setup"></div>
-  <p class="row"><button type="button" id="demo">Try the demo bakery</button> <span class="hint">Saved answers, no AI model needed. Takes about three minutes.</span></p>
-  <p id="home-error" class="error" role="alert"></p>
 
-  <form id="brief" novalidate>
+  <form id="brief" novalidate tabindex="-1">
     <h2>The business</h2>
     <label>Name<input name="company_name" required autocomplete="organization"></label>
     <label>Place<input name="location" required placeholder="Navrangpura, Ahmedabad"></label>

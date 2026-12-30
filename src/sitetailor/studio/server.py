@@ -30,7 +30,7 @@ from sitetailor.tools.export import export
 
 HERE = Path(__file__).parent
 FILES = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"), "/style.css": ("style.css", "text/css"),
-         "/icon.svg": ("icon.svg", "image/svg+xml")}
+         "/icon.svg": ("icon.svg", "image/svg+xml"), "/anek-latin.woff2": ("anek-latin.woff2", "font/woff2")}
 MAX_BODY = 150 * 2**20  # photos travel as base64, a third larger than the files
 NEEDED = {"company_name": "the name of the business", "business_summary": "what the business does", "location": "where it is",
           "theme": "how the site should feel"}

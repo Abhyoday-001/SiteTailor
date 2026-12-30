@@ -13,6 +13,8 @@ SiteTailor is MIT-licensed. It builds on the following.
 | multica-ai/andrej-karpathy-skills | `minimal-code.md` | MIT |
 | vercel-labs/agent-skills | `frontend-astro.md` | MIT |
 
+**In the studio:** the font [Anek Latin](https://github.com/EkType/Anek) by Ek Type (OFL-1.1, licence beside it).
+
 **In the websites it makes:** icons from [Lucide](https://lucide.dev/license) (ISC) and fonts loaded from Google Fonts, each under its own licence.
 
 **Installed separately** by pip and npm, not copied here: Astro, Tailwind CSS, LangGraph, Pydantic, Playwright, axe-core, Lighthouse and their dependencies.
