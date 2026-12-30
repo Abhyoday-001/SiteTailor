@@ -11,6 +11,7 @@ py -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"
 npm ci --prefix tools/node
+sitetailor doctor
 sitetailor studio
 ```
 
