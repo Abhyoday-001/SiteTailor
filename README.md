@@ -2,7 +2,7 @@
 
 **Your website, made to measure. No code to write.**
 
-[![Tests](https://github.com/Yagnik-Trivedi/sitetailor/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Yagnik-Trivedi/sitetailor/actions/workflows/tests.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Good first issues](https://img.shields.io/github/issues/Yagnik-Trivedi/sitetailor/good%20first%20issue?label=good%20first%20issues&color=0e8a16)](https://github.com/Yagnik-Trivedi/sitetailor/labels/good%20first%20issue)
+[![Tests](https://github.com/Yagnik-Trivedi/SiteTailor/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Yagnik-Trivedi/SiteTailor/actions/workflows/tests.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Good first issues](https://img.shields.io/github/issues/Yagnik-Trivedi/SiteTailor/good%20first%20issue?label=good%20first%20issues&color=0e8a16)](https://github.com/Yagnik-Trivedi/SiteTailor/labels/good%20first%20issue)
 
 SiteTailor turns a short description of a business into a finished website, using a small AI model on your own computer. You choose between three designs, approve one, ask for changes in plain words, and save the result as a folder you can put online.
 
@@ -27,7 +27,7 @@ It works like a tailor:
 You need [Python 3.11+](https://www.python.org/downloads), [Node.js 22.23.4+](https://nodejs.org), [git](https://git-scm.com) and an internet connection.
 
 ```bash
-git clone https://github.com/Yagnik-Trivedi/sitetailor.git
+git clone https://github.com/Yagnik-Trivedi/SiteTailor.git sitetailor
 cd sitetailor
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate

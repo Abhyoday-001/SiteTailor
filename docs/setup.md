@@ -5,7 +5,7 @@ Run `sitetailor doctor` first. It lists what is missing and the command that fix
 ## Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/Yagnik-Trivedi/sitetailor.git
+git clone https://github.com/Yagnik-Trivedi/SiteTailor.git sitetailor
 cd sitetailor
 py -m venv .venv
 .venv\Scripts\activate
@@ -20,7 +20,7 @@ sitetailor studio
 ## Mac and Linux
 
 ```bash
-git clone https://github.com/Yagnik-Trivedi/sitetailor.git
+git clone https://github.com/Yagnik-Trivedi/SiteTailor.git sitetailor
 cd sitetailor
 python3 -m venv .venv
 source .venv/bin/activate
