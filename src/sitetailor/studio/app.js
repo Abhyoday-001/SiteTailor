@@ -107,6 +107,7 @@ async function begin(button, error, form) {
   }
   button.disabled = false;
 }
+$("#own").onclick = (e) => { e.preventDefault(); $("#brief").scrollIntoView(); $("#brief input").focus({ preventScroll: true }); }; // the address holds the open site
 $("#demo").onclick = () => begin($("#demo"), $("#home-error"), () => ({ demo: true }));
 $("#add-service").onclick = () => { serviceRow(); $("#services").lastChild.querySelector("input").focus(); };
 
@@ -346,7 +347,7 @@ function route() {
   watch(id);
 }
 addEventListener("hashchange", route);
-$(".skip").onclick = (e) => { e.preventDefault(); $("#main").focus(); }; // the address holds the open site
+$(".skip").onclick = (e) => { e.preventDefault(); $("#main").focus(); };
 serviceRow();
 serviceRow();
 route();
