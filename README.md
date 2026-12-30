@@ -2,6 +2,8 @@
 
 **Your website, made to measure. No code to write.**
 
+[![Tests](https://github.com/Yagnik-Trivedi/sitetailor/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Yagnik-Trivedi/sitetailor/actions/workflows/tests.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Good first issues](https://img.shields.io/github/issues/Yagnik-Trivedi/sitetailor/good%20first%20issue?label=good%20first%20issues&color=0e8a16)](https://github.com/Yagnik-Trivedi/sitetailor/labels/good%20first%20issue)
+
 SiteTailor turns a short description of a business into a finished website, using a small AI model on your own computer. You choose between three designs, approve one, ask for changes in plain words, and save the result as a folder you can put online.
 
 ![Choosing between three designs in the studio](docs/images/studio-designs.png)
