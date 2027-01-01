@@ -301,3 +301,23 @@ def test_from_form_to_site_with_the_keyboard_alone(studio, monkeypatch):
         page.wait_for_selector("#panel button:text-is('Finish')")
         b.close()
     assert faults == []
+
+
+def test_design_approval_fits_laptop(studio):
+    run_id = call(studio, "POST", "/api/runs", {"demo": True})[1]["id"]
+    assert settled(studio, run_id)["gate"] == "design"
+    with sync_playwright() as p:
+        b = browser.launch(p)
+        for width, height in ((375, 800), (1366, 768), (1440, 900)):
+            page = b.new_page(viewport={"width": width, "height": height})
+            page.goto(f"http://127.0.0.1:{studio.server_address[1]}/#{run_id}")
+            approve = page.locator("#panel button").first
+            approve.wait_for()
+            page.evaluate("document.fonts.ready")
+            assert approve.inner_text().startswith("Approve")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            if width > 860:
+                box = approve.bounding_box()
+                assert box and box["y"] + box["height"] <= height
+            page.close()
+        b.close()
