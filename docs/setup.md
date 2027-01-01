@@ -1,6 +1,6 @@
 # Setup help
 
-Run `sitetailor doctor` first. It lists what is missing and the command that fixes it.
+After installing SiteTailor, run `sitetailor doctor` from the project folder. It lists what is missing and the command that fixes it.
 
 ## Windows (PowerShell)
 
@@ -11,6 +11,7 @@ py -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"
 npm ci --prefix tools/node
+sitetailor doctor
 sitetailor studio
 ```
 
@@ -19,22 +20,32 @@ sitetailor studio
 
 ## Mac and Linux
 
+Install Git, Python 3.11 or newer (with `venv`) and Node.js 22.23.4 or newer with npm. On Ubuntu or Debian, install `python3-venv` if creating the virtual environment fails with an `ensurepip` error.
+
 ```bash
 git clone https://github.com/Yagnik-Trivedi/SiteTailor.git sitetailor
 cd sitetailor
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+python -m pip install -e ".[dev]"
 npm ci --prefix tools/node
+sitetailor doctor
+```
+
+If `doctor` reports that the browser for the checks is missing, install Chromium with `playwright install chromium`. On Linux, if it also reports missing system libraries, use `playwright install --with-deps chromium` to install them. Installing system libraries may prompt for administrator access. Run `sitetailor doctor` again and check that all items under **For the demo** are ready. Ollama is only needed when you build a site from your own brief.
+
+```bash
 sitetailor studio
 ```
+
+Open `http://127.0.0.1:8765` if your browser does not open automatically, then select **Try the demo bakery**. From a headless terminal, run `sitetailor demo` instead. The first build downloads the site template's npm packages.
 
 ## Common problems
 
 | You see | Do this |
 |---|---|
 | `sitetailor: command not found` | Activate the environment again (the `activate` line above) |
-| "No browser" in `doctor` | `playwright install chromium`; on Linux add `--with-deps` |
+| `browser for the checks` is missing in `doctor` | `playwright install chromium`. On Linux, use `playwright install --with-deps chromium` if browser system libraries are missing |
 | "The site could not be built" | Usually the connection dropped while packages were downloading. Check it and press Try again |
 | "The studio could not open on port 8765" | It may be open already. Otherwise: `sitetailor studio --port 8766` |
 | The first site is slow | The first run downloads the website packages |
