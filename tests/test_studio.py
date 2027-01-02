@@ -219,6 +219,11 @@ def test_form_draft_survives_refresh_and_is_cleared(studio):
         b = browser.launch(p)
         page = b.new_page()
         page.goto(url)
+        page.wait_for_selector("#languages input")
+        languages = page.locator("#languages input")
+        assert languages.count() >= 2
+        languages.first.uncheck()
+        languages.last.check()
         page.locator('[name="company_name"]').fill("Example Tailors")
         page.locator("#add-service").click()
         page.locator(".s-name").last.fill("Alterations")
@@ -226,11 +231,17 @@ def test_form_draft_survives_refresh_and_is_cleared(studio):
             {"name": "sample.png", "mimeType": "image/png", "buffer": base64.b64decode(PNG)}
         )
         page.reload()
+        page.wait_for_selector("#languages input")
+        assert not languages.first.is_checked()
+        assert languages.last.is_checked()
         assert page.locator('[name="company_name"]').input_value() == "Example Tailors"
         assert page.locator(".s-name").last.input_value() == "Alterations"
         assert page.locator("#photos").input_value() == ""
         page.get_by_role("button", name="Clear form").click()
         page.reload()
+        page.wait_for_selector("#languages input")
+        assert languages.first.is_checked()
+        assert not languages.last.is_checked()
         assert page.locator('[name="company_name"]').input_value() == ""
         assert page.locator(".s-name").count() == 2
 
