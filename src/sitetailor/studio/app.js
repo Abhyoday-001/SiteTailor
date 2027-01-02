@@ -104,6 +104,15 @@ function restoreDraft() {
   }
 }
 
+function restoreLanguageDraft() {
+  let fields;
+  try { fields = JSON.parse(localStorage.getItem(DRAFT_KEY))?.fields; } catch { return; }
+  if (!fields) return;
+  for (const input of $("#languages").querySelectorAll("input[name]")) {
+    if (typeof fields[input.name] === "boolean") input.checked = fields[input.name];
+  }
+}
+
 function clearDraft() {
   try { localStorage.removeItem(DRAFT_KEY); } catch { /* The form still resets. */ }
   brief.reset();
@@ -128,7 +137,8 @@ async function home() {
   $("#home-error").textContent = "";
   if (!$("#languages input"))
     for (const [code, name] of Object.entries(h.languages))
-      $("#languages").append(el("label", { className: "check" }, el("input", { type: "checkbox", value: code, checked: code === "en" }), name));
+      $("#languages").append(el("label", { className: "check" }, el("input", { type: "checkbox", name: "language_" + code, value: code, checked: code === "en" }), name));
+  restoreLanguageDraft();
   $("#recent").hidden = !h.runs.length;
   $("#recent ul").replaceChildren(...h.runs.map((r) =>
     el("li", {}, el("a", { href: "#" + r.id }, r.id), el("span", { className: "hint" }, r.id === h.busy ? "working now" : r.status))));
